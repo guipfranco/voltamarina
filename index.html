@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marina de volta ao Meio Ambiente</title>
+<meta name="claude:search" content="Página de mobilização em quatro passos: e-mail pronto para parlamentares, comentário no Instagram, post no X e compartilhamento no WhatsApp, pedindo a volta de Marina Silva ao Ministério do Meio Ambiente. Visual de cartaz político, com títulos condensados em caixa alta, verde escuro, rosa e verde-água. Uma ação de pressão no estilo das campanhas de ONGs.">
+<meta name="description" content="Em quatro passos rápidos, peça a volta de Marina Silva ao Ministério do Meio Ambiente.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --rosa: #EE2E5D;
+    --agua: #13A386;
+    --mata: #0E3B33;
+    --mostarda: #F2C12E;
+    --branco: #FFFFFF;
+    --tinta: #0D1F1B;
+    --cinza: #DCE5E1;
+    --suave: #3C524C;
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --sans: "Barlow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.5; color: var(--tinta); background: var(--branco); overflow-x: clip; }
+  :focus-visible { outline: 3px solid var(--mostarda); outline-offset: 2px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+  [hidden] { display: none !important; }
+
+  .prototipo { background: var(--mostarda); text-align: center; font-size: .85rem; padding: 6px 12px; }
+  .inapp { display: none; background: var(--rosa); color: #fff; padding: 10px 0; font-size: .95rem; }
+  .inapp.show { display: block; }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; background: var(--mata); color: var(--branco); padding: 26px 0 36px; }
+  .hero::before, .hero::after { content: ""; position: absolute; width: 200px; height: 200px; }
+  .hero::before { top: 0; right: 0; background: var(--agua); clip-path: polygon(30% 0, 100% 0, 100% 70%); }
+  .hero::after { bottom: 0; left: 0; background: var(--rosa); clip-path: polygon(0 25%, 0 100%, 75% 100%); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .espacado { font-family: var(--cond); font-weight: 400; letter-spacing: .5em; text-transform: uppercase; font-size: .95rem; margin: 0 0 16px; }
+  h1 { font-family: var(--cond); font-weight: 800; text-transform: uppercase; line-height: .95; margin: 0; font-size: clamp(2.8rem, 12vw, 5rem); }
+  h1 .caixa { display: inline-block; background: var(--branco); color: var(--mata); padding: 0 .12em; margin-top: .08em; }
+  h1 .amarelo { color: var(--mostarda); }
+  .sub { font-size: 1.12rem; margin: 16px 0 0; max-width: 30em; }
+  .placar { margin-top: 18px; font-family: var(--cond); text-transform: uppercase; font-size: 1.2rem; }
+  .placar strong { font-size: 2.2rem; font-weight: 800; color: var(--mostarda); margin-right: 6px; }
+
+  /* ---------- PROGRESSO ---------- */
+  .progresso { position: sticky; top: 0; z-index: 5; background: var(--branco); border-bottom: 1px solid var(--cinza); padding: 12px 0 10px; }
+  .prog-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .prog-topo b { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.15rem; color: var(--mata); }
+  .prog-topo span { font-size: .9rem; color: var(--suave); }
+  .trilho { height: 6px; background: var(--cinza); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+  .trilho span { display: block; height: 100%; width: 0; background: var(--agua); transition: width .4s ease; }
+  .passos-nav { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .passos-nav button { border: 0; background: none; padding: 4px 6px; font: 600 .85rem var(--sans); color: var(--suave); cursor: pointer; border-radius: 4px; min-height: 32px; }
+  .passos-nav button[aria-current="step"] { color: var(--mata); text-decoration: underline; text-underline-offset: 4px; }
+  .passos-nav button.feito::before { content: "✓ "; color: var(--agua); }
+
+  /* ---------- PASSOS ---------- */
+  .passo { padding: 26px 0 10px; }
+  h2 { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 2rem; line-height: 1; margin: 0 0 8px; color: var(--mata); }
+  h3 { font-size: 1.05rem; margin: 18px 0 4px; }
+  .dica { margin: 0 0 14px; color: var(--suave); font-size: .97rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip { border: 2px solid var(--mata); background: var(--branco); color: var(--mata); border-radius: 999px; padding: 8px 14px; font: 600 .98rem var(--sans); cursor: pointer; min-height: 44px; }
+  .chip[aria-pressed="true"] { background: var(--mata); color: var(--branco); }
+  .chip[aria-pressed="true"]::before { content: "✓ "; color: var(--mostarda); }
+  .chip:disabled { opacity: .4; cursor: not-allowed; }
+
+  label.rot { display: block; font-weight: 600; margin-bottom: 4px; }
+  input, textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 2px solid var(--cinza); border-radius: 8px; color: var(--tinta); background: #fff; }
+  input:focus, textarea:focus { border-color: var(--mata); outline: none; }
+  textarea { line-height: 1.55; resize: vertical; min-height: 110px; }
+
+  .principal {
+    display: block; width: 100%; margin: 18px 0 10px; border: 0; cursor: pointer;
+    background: var(--rosa); color: var(--branco); border-radius: 10px; padding: 18px 20px;
+    font: 800 1.55rem/1 var(--cond); text-transform: uppercase; text-align: center; text-decoration: none;
+    box-shadow: 0 6px 0 #B71F45;
+  }
+  .principal:hover { background: #F2456F; }
+  .principal:active { transform: translateY(4px); box-shadow: 0 2px 0 #B71F45; }
+  .outros { font-size: .9rem; color: var(--suave); text-align: center; margin: 0; }
+  .outros a { color: var(--mata); font-weight: 600; }
+
+  details { margin: 20px 0 0; border-top: 1px solid var(--cinza); padding-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--mata); min-height: 32px; }
+  .previa label { font-size: .85rem; font-weight: 600; color: var(--suave); display: block; margin: 10px 0 4px; }
+  .previa textarea { min-height: 260px; }
+  .previa .linha { font-size: .85rem; color: var(--suave); word-break: break-word; }
+
+  .conclusao { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 24px; padding: 18px 0 28px; border-top: 6px solid var(--mata); }
+  .feito-btn { background: var(--mata); color: #fff; border: 0; border-radius: 8px; padding: 14px 22px; font: 800 1.2rem var(--cond); text-transform: uppercase; cursor: pointer; min-height: 48px; }
+  .feito-btn.realce { background: var(--agua); box-shadow: 0 0 0 4px var(--mostarda); }
+  .pular { background: none; border: 0; color: var(--suave); text-decoration: underline; font: inherit; cursor: pointer; min-height: 44px; }
+
+  /* ---------- FIM ---------- */
+  .fim { background: var(--agua); color: #fff; padding: 32px 0 36px; }
+  .fim h2 { color: #fff; font-size: 2.4rem; }
+  .fim p { margin: 0 0 14px; }
+  .fim a, .fim button.link { color: #fff; font-weight: 700; }
+  .fim button.link { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+
+  footer { border-top: 6px solid var(--mata); padding: 20px 0 40px; font-size: .85rem; color: var(--suave); }
+  footer p { margin: 0 0 6px; }
+
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 10px 16px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 10; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="prototipo" id="avisoPrototipo">Versão de teste para revisão. Ainda não é a campanha no ar.</div>
+<div class="inapp" id="avisoInapp"><div class="wrap">Você está dentro de um aplicativo. Para os botões funcionarem, abra esta página no navegador (menu ⋯ &gt; Abrir no navegador).</div></div>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="espacado">Volta, Marina</p>
+    <h1><span class="amarelo">Marina</span><br>de volta ao<br><span class="caixa">Meio Ambiente</span></h1>
+    <p class="sub">O novo ministério está sendo montado agora. Em quatro passos rápidos, leve seu pedido a quem decide.</p>
+    <p class="placar" id="placar" hidden aria-live="polite"><strong id="contador">0</strong>pedidos enviados</p>
+  </div>
+</section>
+
+<nav class="progresso" aria-label="Seu progresso">
+  <div class="wrap">
+    <div class="prog-topo"><b id="progTitulo">Passo 1 de 4</b><span id="progFeitos">0 de 4 feitos</span></div>
+    <div class="trilho" aria-hidden="true"><span id="progBarra"></span></div>
+    <div class="passos-nav" id="passosNav"></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- PASSO 1: E-MAIL -->
+  <section class="passo" data-passo="0" aria-labelledby="t0">
+    <h2 id="t0">Mande um e-mail para quem fala com o Lula</h2>
+    <p class="dica">O e-mail vai pronto para as lideranças do governo e parlamentares da base. Você só confere e aperta enviar.</p>
+
+    <h3>O que você mais quer dela no ministério?</h3>
+    <p class="dica">Escolha até 3, se quiser. Elas entram no texto do seu e-mail.</p>
+    <div class="chips" id="chips" role="group" aria-label="Prioridades"></div>
+
+    <label class="rot" for="nome">Seu nome e cidade <span style="font-weight:400">(opcional)</span></label>
+    <input id="nome" autocomplete="name" placeholder="Ex.: Ana Souza, Belém (PA)">
+
+    <a class="principal" id="enviar" target="_blank" rel="noopener">Abrir meu e-mail pronto</a>
+    <p class="outros" id="outros"></p>
+
+    <details>
+      <summary>Ver e editar a mensagem</summary>
+      <div class="previa">
+        <p class="linha" id="destinos"></p>
+        <label for="assunto">Assunto</label>
+        <input id="assunto">
+        <label for="corpo">Mensagem</label>
+        <textarea id="corpo"></textarea>
+      </div>
+    </details>
+
+    <div class="conclusao">
+      <button class="feito-btn" data-feito>Já enviei</button>
+      <button class="pular" data-pular>Pular este passo</button>
+    </div>
+  </section>
+
+  <!-- PASSO 2: INSTAGRAM -->
+  <section class="passo" data-passo="1" aria-labelledby="t1" hidden>
+    <h2 id="t1">Comente no Instagram do Lula</h2>
+    <p class="dica">É onde ele mais vê a reação das pessoas. O botão copia o texto e abre o perfil: cole como comentário no post mais recente.</p>
+    <label class="rot" for="instaTexto">Seu comentário</label>
+    <textarea id="instaTexto"></textarea>
+    <a class="principal" id="abrirInsta" target="_blank" rel="noopener">Copiar e abrir o Instagram</a>
+    <div class="conclusao">
+      <button class="feito-btn" data-feito>Já comentei</button>
+      <button class="pular" data-pular>Pular este passo</button>
+    </div>
+  </section>
+
+  <!-- PASSO 3: X -->
+  <section class="passo" data-passo="2" aria-labelledby="t2" hidden>
+    <h2 id="t2">Publique no X</h2>
+    <p class="dica">O texto já vai preenchido, marcando o perfil oficial. Ajuste se quiser.</p>
+    <label class="rot" for="xTexto">Sua publicação</label>
+    <textarea id="xTexto"></textarea>
+    <a class="principal" id="abrirX" target="_blank" rel="noopener">Publicar no X</a>
+    <div class="conclusao">
+      <button class="feito-btn" data-feito>Já publiquei</button>
+      <button class="pular" data-pular>Pular este passo</button>
+    </div>
+  </section>
+
+  <!-- PASSO 4: WHATSAPP -->
+  <section class="passo" data-passo="3" aria-labelledby="t3" hidden>
+    <h2 id="t3">Chame mais gente no WhatsApp</h2>
+    <p class="dica">Cada pessoa que você trouxer manda mais um e-mail. Um grupo de família já faz diferença.</p>
+    <label class="rot" for="zapTexto">Mensagem</label>
+    <textarea id="zapTexto"></textarea>
+    <a class="principal" id="abrirZap" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+    <p class="outros"><a href="#" id="compartilhar" hidden>Compartilhar de outro jeito</a></p>
+    <div class="conclusao">
+      <button class="feito-btn" data-feito>Já compartilhei</button>
+      <button class="pular" data-pular>Pular este passo</button>
+    </div>
+  </section>
+</main>
+
+<section class="fim" id="fim" hidden aria-labelledby="tFim">
+  <div class="wrap">
+    <h2 id="tFim">Obrigado. Seu pedido está feito.</h2>
+    <p id="fimResumo"></p>
+    <p id="fimPulados" hidden><button class="link" id="voltarPulados">Voltar aos passos que você pulou</button></p>
+    <p>Quer ir além? Registre o pedido direto na Presidência pelo <a id="fala" href="https://falabr.cgu.gov.br/" target="_blank" rel="noopener">Fala.BR</a> (precisa de login gov.br). O botão copia um texto pronto para colar.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Iniciativa de apoiadores de Marina Silva. Não é um canal oficial do governo nem do mandato.</p>
+    <p>Privacidade: esta página não guarda nome, e-mail nem telefone. As mensagens saem das suas próprias contas.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ===================================================================
+   CONFIG: tudo o que muda fica aqui.
+   =================================================================== */
+const CONFIG = {
+  prototipo: true, // false tira a faixa amarela de versão de teste
+  urlCampanha: location.href.split("#")[0],
+
+  // Fontes: API de dados abertos da Câmara e do Senado, consultadas em 08/12/2026.
+  // A legislatura muda em 01/02/2027: revise as lideranças nessa data.
+  emailPara: [
+    "sen.randolferodrigues@senado.leg.br", // Líder do Governo no Congresso
+    "sen.teresaleitao@senado.leg.br",      // Líder do Governo no Senado
+    "dep.paulopimenta@camara.leg.br",      // Líder do Governo na Câmara
+    "dep.niltotatto@camara.leg.br",        // Coordenador da Frente Parlamentar Mista Ambientalista
+  ],
+  emailCco: [
+    "sen.camilosantana@senado.leg.br",     // Líder do PT no Senado
+    "sen.cidgomes@senado.leg.br",          // Líder do PSB no Senado
+    "sen.wevertonrocha@senado.leg.br",     // Líder do PDT no Senado
+    "dep.pedrouczai@camara.leg.br",        // Líder de bloco (PT) na Câmara
+    "dep.tarcisiomotta@camara.leg.br",     // Líder de bloco (PSOL) na Câmara
+    "dep.jonasdonizette@camara.leg.br",    // Líder do PSB na Câmara
+    "dep.andrefigueiredo@camara.leg.br",   // Líder do PDT na Câmara
+    "dep.jandirafeghali@camara.leg.br",    // Líder do PCdoB na Câmara
+    "dep.luiziannelins@camara.leg.br",     // Deputada da Rede
+    "dep.andrejanones@camara.leg.br",      // Deputado da Rede (líder administrativo)
+  ],
+  instagramUrl: "https://www.instagram.com/lulaoficial/",
+  perfilX: "@LulaOficial",
+  hashtag: "#MarinaNoMeioAmbiente",
+  maxPrioridades: 3,
+
+  // Placar e ranking: só aparecem com um servidor que some os cliques de todos.
+  // GET -> {"total": n}; POST {"prioridades": [...]} -> {"total": n}
+  endpoint: null,
+};
+
+const PRIORIDADES = [
+  { id: "amazonia",  rotulo: "Desmatamento zero na Amazônia", frase: "Quero ver de novo o desmatamento na Amazônia cair, como caiu quando ela esteve à frente do ministério." },
+  { id: "clima",     rotulo: "Preparar o país para o clima extremo", frase: "Enchentes, secas e queimadas estão cada vez mais fortes, e precisamos de alguém que leve a adaptação climática a sério." },
+  { id: "indigenas", rotulo: "Proteger povos indígenas e tradicionais", frase: "Os povos indígenas e as comunidades tradicionais precisam de um ministério que os defenda junto com os territórios onde vivem." },
+  { id: "agua",      rotulo: "Rios e água limpa", frase: "Cuidar dos rios e da água que chega às nossas casas é urgente, e exige uma liderança com experiência." },
+  { id: "animais",   rotulo: "Proteção animal", frase: "A proteção dos animais, silvestres e domésticos, também precisa de prioridade no ministério." },
+  { id: "energia",   rotulo: "Transição energética justa", frase: "O Brasil pode liderar a transição para energia limpa sem deixar trabalhadores e regiões para trás." },
+  { id: "educacao",  rotulo: "Educação ambiental", frase: "Educação ambiental e climática nas escolas é a forma de garantir que as próximas gerações saibam cuidar do país." },
+];
+const ASSUNTOS = [
+  "Marina Silva de volta ao Ministério do Meio Ambiente",
+  "Peço seu apoio: Marina Silva no Meio Ambiente",
+  "Pedido de eleitor: Marina Silva no comando do Meio Ambiente",
+];
+const ABERTURAS = [
+  "Escrevo para pedir que use sua voz e sua relação com o governo para defender a volta de Marina Silva ao comando do Ministério do Meio Ambiente e Mudança do Clima.",
+  "Sou eleitor(a) e peço seu apoio para que Marina Silva volte a chefiar o Ministério do Meio Ambiente e Mudança do Clima.",
+  "Venho pedir seu apoio a uma escolha que considero decisiva: Marina Silva de volta ao Ministério do Meio Ambiente e Mudança do Clima.",
+];
+const SEM_PRIORIDADE = "Poucos nomes no país reúnem a experiência e o respeito internacional que ela tem na área ambiental.";
+const FECHOS = [
+  "Peço que o(a) senhor(a) manifeste publicamente esse apoio e leve o pedido a quem decide.",
+  "Conto com o(a) senhor(a) para levar esse pedido ao Palácio do Planalto.",
+  "Peço que se posicione publicamente e encaminhe esse apoio ao governo.",
+];
+const INSTA = [
+  "Presidente, o Brasil precisa da Marina Silva de volta ao Meio Ambiente. {tag}",
+  "Lula, Marina no Meio Ambiente! Experiência e respeito no mundo todo. {tag}",
+  "Peço a volta da Marina Silva ao Ministério do Meio Ambiente. {tag}",
+];
+const POSTS = [
+  "{perfil}, peço a volta de Marina Silva ao Ministério do Meio Ambiente. {tag} {url}",
+  "Amazônia, clima, enchentes, secas: o próximo ministro do Meio Ambiente vai decidir muito. Meu pedido a {perfil}: Marina Silva de volta. {tag} {url}",
+  "{perfil}, o Brasil precisa de Marina Silva de volta ao Meio Ambiente. Ela já provou que sabe derrubar o desmatamento. {tag} {url}",
+];
+const ZAP = "Acabei de pedir a volta da Marina Silva ao Ministério do Meio Ambiente. Leva 2 minutos, o e-mail já vem pronto: {url}";
+const FALA = "Sugestão à Presidência da República: peço que Marina Silva volte ao cargo de ministra do Meio Ambiente e Mudança do Clima. Sua experiência na redução do desmatamento e sua credibilidade internacional são essenciais para o país enfrentar a crise climática.";
+const NOMES_PASSOS = ["E-mail", "Instagram", "X", "WhatsApp"];
+
+/* ---------------- Utilidades ---------------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const e = encodeURIComponent;
+const fill = t => t.replace("{perfil}", CONFIG.perfilX).replace("{tag}", CONFIG.hashtag).replace("{url}", CONFIG.urlCampanha);
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
+async function copiar(texto, ok) {
+  try { await navigator.clipboard.writeText(texto); toast(ok); }
+  catch { toast("Não deu para copiar sozinho. Selecione o texto e copie."); }
+}
+const ehCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+const estado = { atual: 0, feitos: new Set(), pulados: new Set(), escolhidas: [], abertura: pick(ABERTURAS), fecho: pick(FECHOS), editado: false };
+
+/* ---------------- Passo 1: e-mail ---------------- */
+function montarCorpo() {
+  const assinatura = $("#nome").value.trim();
+  const frases = estado.escolhidas.length
+    ? estado.escolhidas.map(id => PRIORIDADES.find(p => p.id === id).frase).join(" ")
+    : SEM_PRIORIDADE;
+  return `Prezada(o) parlamentar,\n\n${estado.abertura}\n\n${frases}\n\n${estado.fecho}\n\nAtenciosamente,${assinatura ? "\n" + assinatura : ""}`;
+}
+function linkEmail(cliente) {
+  const para = CONFIG.emailPara.join(","), cco = CONFIG.emailCco.join(",");
+  const su = $("#assunto").value, body = $("#corpo").value;
+  return {
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${e(para)}&bcc=${e(cco)}&su=${e(su)}&body=${e(body)}`,
+    outlook: `https://outlook.live.com/mail/0/deeplink/compose?to=${e(para)}&bcc=${e(cco)}&subject=${e(su)}&body=${e(body)}`,
+    mailto: `mailto:${para}?bcc=${e(cco)}&subject=${e(su)}&body=${e(body)}`,
+  }[cliente];
+}
+const CLIENTE_PADRAO = ehCelular ? "mailto" : "gmail";
+function atualizarEmail() {
+  if (!estado.editado) $("#corpo").value = montarCorpo();
+  const b = $("#enviar");
+  b.href = linkEmail(CLIENTE_PADRAO);
+  b.target = CLIENTE_PADRAO === "mailto" ? "_self" : "_blank";
+  $("#outros").innerHTML = (ehCelular
+    ? `Não abriu? <a href="${linkEmail("gmail")}" target="_blank" rel="noopener">Usar Gmail</a>`
+    : `Usa outro e-mail? <a href="${linkEmail("outlook")}" target="_blank" rel="noopener">Outlook</a> · <a href="${linkEmail("mailto")}">App de e-mail</a>`)
+    + ` · <a href="#" id="copiarTudo">Copiar endereços e texto</a>`;
+}
+function desenharChips() {
+  $("#chips").innerHTML = PRIORIDADES.map(p =>
+    `<button type="button" class="chip" data-id="${p.id}" aria-pressed="false">${p.rotulo}</button>`).join("");
+  $("#chips").addEventListener("click", ev => {
+    const b = ev.target.closest(".chip"); if (!b) return;
+    const id = b.dataset.id, i = estado.escolhidas.indexOf(id);
+    if (i >= 0) estado.escolhidas.splice(i, 1);
+    else if (estado.escolhidas.length < CONFIG.maxPrioridades) estado.escolhidas.push(id);
+    $$(".chip").forEach(c => {
+      const on = estado.escolhidas.includes(c.dataset.id);
+      c.setAttribute("aria-pressed", on);
+      c.disabled = !on && estado.escolhidas.length >= CONFIG.maxPrioridades;
+    });
+    atualizarEmail();
+  });
+}
+
+/* ---------------- Passos 2 a 4 ---------------- */
+function atualizarLinks() {
+  $("#abrirInsta").href = CONFIG.instagramUrl;
+  $("#abrirX").href = "https://twitter.com/intent/tweet?text=" + e($("#xTexto").value);
+  $("#abrirZap").href = "https://wa.me/?text=" + e($("#zapTexto").value);
+}
+
+/* ---------------- Navegação entre passos ---------------- */
+function desenharNav() {
+  $("#passosNav").innerHTML = NOMES_PASSOS.map((n, i) => `<button type="button" data-ir="${i}">${i + 1}. ${n}</button>`).join("");
+  $("#passosNav").addEventListener("click", ev => { const b = ev.target.closest("[data-ir]"); if (b) irPara(+b.dataset.ir); });
+}
+function atualizarProgresso() {
+  const n = estado.feitos.size;
+  $("#progTitulo").textContent = estado.atual < 4 ? `Passo ${estado.atual + 1} de 4` : "Tudo pronto";
+  $("#progFeitos").textContent = `${n} de 4 feitos`;
+  $("#progBarra").style.width = (n / 4 * 100) + "%";
+  $$("#passosNav button").forEach((b, i) => {
+    b.classList.toggle("feito", estado.feitos.has(i));
+    if (i === estado.atual) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+  });
+}
+function irPara(i) {
+  estado.atual = i;
+  $$(".passo").forEach(s => s.hidden = +s.dataset.passo !== i);
+  $("#fim").hidden = i !== 4;
+  if (i === 4) mostrarFim();
+  atualizarProgresso();
+  const alvo = i === 4 ? $("#tFim") : $(`#t${i}`);
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (i === 4 ? $("#fim") : $("main")).scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
+  alvo.setAttribute("tabindex", "-1"); alvo.focus({ preventScroll: true });
+}
+function proximo() {
+  const pendente = [0, 1, 2, 3].find(n => n > estado.atual && !estado.feitos.has(n));
+  irPara(pendente ?? 4);
+}
+function mostrarFim() {
+  const n = estado.feitos.size;
+  $("#fimResumo").textContent = n === 4
+    ? "Você fez os quatro passos. É exatamente esse tipo de pressão que faz diferença."
+    : `Você fez ${n} de 4 passos.`;
+  const pulados = [0, 1, 2, 3].filter(i => !estado.feitos.has(i));
+  $("#fimPulados").hidden = pulados.length === 0;
+}
+
+/* ---------------- Placar (opcional) ---------------- */
+async function lerPlacar() {
+  if (!CONFIG.endpoint) return null;
+  try { return await (await fetch(CONFIG.endpoint)).json(); } catch { return null; }
+}
+async function registrarEnvio() {
+  if (!CONFIG.endpoint || registrarEnvio.feito) return;
+  registrarEnvio.feito = true;
+  try {
+    const r = await fetch(CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prioridades: estado.escolhidas }) });
+    mostrarPlacar(await r.json());
+  } catch {}
+}
+function mostrarPlacar(d) {
+  if (!d || typeof d.total !== "number") return;
+  $("#contador").textContent = d.total.toLocaleString("pt-BR");
+  $("#placar").hidden = false;
+}
+
+/* ---------------- Início ---------------- */
+if (!CONFIG.prototipo) $("#avisoPrototipo").remove();
+if (/Instagram|FBAN|FBAV|Line\/|TikTok|Twitter/i.test(navigator.userAgent)) $("#avisoInapp").classList.add("show");
+
+$("#assunto").value = pick(ASSUNTOS);
+$("#destinos").textContent = `Para: ${CONFIG.emailPara.join(", ")} · Cópia oculta: ${CONFIG.emailCco.join(", ")}`;
+$("#instaTexto").value = fill(pick(INSTA));
+$("#xTexto").value = fill(pick(POSTS));
+$("#zapTexto").value = fill(ZAP);
+desenharChips(); desenharNav(); atualizarEmail(); atualizarLinks(); atualizarProgresso();
+
+$("#nome").addEventListener("input", atualizarEmail);
+$("#assunto").addEventListener("input", atualizarEmail);
+$("#corpo").addEventListener("input", () => { estado.editado = true; atualizarEmail(); });
+["xTexto", "zapTexto"].forEach(id => $("#" + id).addEventListener("input", atualizarLinks));
+
+// Depois de abrir o e-mail, o "Já enviei" ganha destaque: a pessoa volta e sabe o que fazer.
+function realcarFeito() { $('.passo[data-passo="0"] [data-feito]').classList.add("realce"); registrarEnvio(); }
+$("#enviar").addEventListener("click", realcarFeito);
+$("#outros").addEventListener("click", ev => {
+  if (ev.target.id === "copiarTudo") {
+    ev.preventDefault();
+    $("details").open = true;
+    copiar(`Para: ${CONFIG.emailPara.join(", ")}\nCópia oculta: ${CONFIG.emailCco.join(", ")}\nAssunto: ${$("#assunto").value}\n\n${$("#corpo").value}`, "Copiado. Cole no seu e-mail.");
+    realcarFeito();
+  } else if (ev.target.closest("a")) realcarFeito();
+});
+$("#abrirInsta").addEventListener("click", () => copiar($("#instaTexto").value, "Texto copiado. Cole nos comentários."));
+$("#fala").addEventListener("click", () => copiar(FALA, "Texto copiado. Cole no Fala.BR."));
+
+$$("[data-feito]").forEach(b => b.addEventListener("click", () => { estado.feitos.add(estado.atual); estado.pulados.delete(estado.atual); proximo(); }));
+$$("[data-pular]").forEach(b => b.addEventListener("click", () => { estado.pulados.add(estado.atual); proximo(); }));
+$("#voltarPulados").addEventListener("click", () => irPara([0, 1, 2, 3].find(i => !estado.feitos.has(i))));
+
+if (navigator.share) {
+  const c = $("#compartilhar"); c.hidden = false;
+  c.addEventListener("click", ev => { ev.preventDefault(); navigator.share({ text: $("#zapTexto").value }).catch(() => {}); });
+}
+lerPlacar().then(mostrarPlacar);
+}
+</script>
+</body>
+</html>
