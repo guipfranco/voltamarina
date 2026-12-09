@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marina de volta ao Meio Ambiente</title>
-<meta name="claude:search" content="Página de mobilização em quatro passos: e-mail pronto para parlamentares, comentário no Instagram, post no X e compartilhamento no WhatsApp, pedindo a volta de Marina Silva ao Ministério do Meio Ambiente. Visual de cartaz político, com títulos condensados em caixa alta, verde escuro, rosa e verde-água. Uma ação de pressão no estilo das campanhas de ONGs.">
+<meta name="claude:search" content="Página de mobilização em quatro passos: e-mail pronto para a Presidência, comentário no Instagram, post no X e compartilhamento no WhatsApp, pedindo a volta de Marina Silva ao Ministério do Meio Ambiente. Visual de cartaz político, com títulos condensados em caixa alta, verde escuro, rosa e verde-água. Uma ação de pressão no estilo das campanhas de ONGs.">
 <meta name="description" content="Em quatro passos rápidos, peça a volta de Marina Silva ao Ministério do Meio Ambiente.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,8 +139,8 @@
 <main class="wrap">
   <!-- PASSO 1: E-MAIL -->
   <section class="passo" data-passo="0" aria-labelledby="t0">
-    <h2 id="t0">Mande um e-mail para quem fala com o Lula</h2>
-    <p class="dica">O e-mail vai pronto para as lideranças do governo e parlamentares da base. Você só confere e aperta enviar.</p>
+    <h2 id="t0">Mande um e-mail para o Lula</h2>
+    <p class="dica">O e-mail vai pronto para a Presidência, com cópia para as lideranças do governo no Congresso. Você só confere e aperta enviar.</p>
 
     <h3>O que você mais quer dela no ministério?</h3>
     <p class="dica">Escolha até 3, se quiser. Elas entram no texto do seu e-mail.</p>
@@ -237,15 +237,21 @@ const CONFIG = {
   prototipo: true, // false tira a faixa amarela de versão de teste
   urlCampanha: location.href.split("#")[0],
 
+  // Endereços da Presidência testados em 09/12/2026 (sem devolução).
+  emailPara: [
+    "gabinetepessoal@presidencia.gov.br", // Gabinete Pessoal do Presidente
+    "sgpr.agenda@presidencia.gov.br",     // Gabinete do ministro da Secretaria-Geral
+    "ouvidoria@presidencia.gov.br",       // Ouvidoria da Presidência
+    "sgpr@presidencia.gov.br",            // Secretaria-Geral da Presidência
+  ],
+  // Lideranças do governo no Congresso, em cópia oculta.
   // Fontes: API de dados abertos da Câmara e do Senado, consultadas em 08/12/2026.
   // A legislatura muda em 01/02/2027: revise as lideranças nessa data.
-  emailPara: [
+  emailCco: [
     "sen.randolferodrigues@senado.leg.br", // Líder do Governo no Congresso
     "sen.teresaleitao@senado.leg.br",      // Líder do Governo no Senado
     "dep.paulopimenta@camara.leg.br",      // Líder do Governo na Câmara
     "dep.niltotatto@camara.leg.br",        // Coordenador da Frente Parlamentar Mista Ambientalista
-  ],
-  emailCco: [
     "sen.camilosantana@senado.leg.br",     // Líder do PT no Senado
     "sen.cidgomes@senado.leg.br",          // Líder do PSB no Senado
     "sen.wevertonrocha@senado.leg.br",     // Líder do PDT no Senado
@@ -278,19 +284,19 @@ const PRIORIDADES = [
 ];
 const ASSUNTOS = [
   "Marina Silva de volta ao Ministério do Meio Ambiente",
-  "Peço seu apoio: Marina Silva no Meio Ambiente",
+  "Pedido ao Presidente: Marina Silva no Meio Ambiente",
   "Pedido de eleitor: Marina Silva no comando do Meio Ambiente",
 ];
 const ABERTURAS = [
-  "Escrevo para pedir que use sua voz e sua relação com o governo para defender a volta de Marina Silva ao comando do Ministério do Meio Ambiente e Mudança do Clima.",
-  "Sou eleitor(a) e peço seu apoio para que Marina Silva volte a chefiar o Ministério do Meio Ambiente e Mudança do Clima.",
-  "Venho pedir seu apoio a uma escolha que considero decisiva: Marina Silva de volta ao Ministério do Meio Ambiente e Mudança do Clima.",
+  "Sou eleitor(a) e peço que Marina Silva volte a chefiar o Ministério do Meio Ambiente e Mudança do Clima.",
+  "Escrevo para pedir que o senhor reconduza Marina Silva ao comando do Ministério do Meio Ambiente e Mudança do Clima.",
+  "Venho pedir uma escolha que considero decisiva: Marina Silva de volta ao Ministério do Meio Ambiente e Mudança do Clima.",
 ];
 const SEM_PRIORIDADE = "Poucos nomes no país reúnem a experiência e o respeito internacional que ela tem na área ambiental.";
 const FECHOS = [
-  "Peço que o(a) senhor(a) manifeste publicamente esse apoio e leve o pedido a quem decide.",
-  "Conto com o(a) senhor(a) para levar esse pedido ao Palácio do Planalto.",
-  "Peço que se posicione publicamente e encaminhe esse apoio ao governo.",
+  "Peço que o senhor reconduza Marina Silva ao ministério.",
+  "Conto com o senhor para trazer Marina Silva de volta ao Meio Ambiente.",
+  "O Brasil precisa dela de volta, e peço que o senhor tome essa decisão.",
 ];
 const INSTA = [
   "Presidente, o Brasil precisa da Marina Silva de volta ao Meio Ambiente. {tag}",
@@ -327,7 +333,7 @@ function montarCorpo() {
   const frases = estado.escolhidas.length
     ? estado.escolhidas.map(id => PRIORIDADES.find(p => p.id === id).frase).join(" ")
     : SEM_PRIORIDADE;
-  return `Prezada(o) parlamentar,\n\n${estado.abertura}\n\n${frases}\n\n${estado.fecho}\n\nAtenciosamente,${assinatura ? "\n" + assinatura : ""}`;
+  return `Senhor Presidente,\n\n${estado.abertura}\n\n${frases}\n\n${estado.fecho}\n\nAtenciosamente,${assinatura ? "\n" + assinatura : ""}`;
 }
 function linkEmail(cliente) {
   const para = CONFIG.emailPara.join(","), cco = CONFIG.emailCco.join(",");
