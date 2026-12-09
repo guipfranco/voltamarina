@@ -72,6 +72,13 @@
   .chip[aria-pressed="true"]::before { content: "✓ "; color: var(--mostarda); }
   .chip:disabled { opacity: .4; cursor: not-allowed; }
 
+  /* Quem esteve com o Lula */
+  .junto { margin: 22px 0 6px; border-top: 2px solid var(--cinza); padding-top: 16px; }
+  .junto h3 { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.3rem; color: var(--mata); margin: 0 0 4px; }
+  .pessoa { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--cinza); }
+  .pessoa b { display: block; }
+  .pessoa small { color: var(--suave); }
+  .pessoa a { flex: none; background: var(--mata); color: var(--branco); text-decoration: none; font-weight: 700; border-radius: 8px; padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; }
   label.rot { display: block; font-weight: 600; margin-bottom: 4px; }
   input, textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 2px solid var(--cinza); border-radius: 8px; color: var(--tinta); background: #fff; }
   input:focus, textarea:focus { border-color: var(--mata); outline: none; }
@@ -176,6 +183,11 @@
     <label class="rot" for="instaTexto">Seu comentário</label>
     <textarea id="instaTexto"></textarea>
     <a class="principal" id="abrirInsta" target="_blank" rel="noopener">Copiar e abrir o Instagram</a>
+    <div class="junto" id="junto" hidden>
+      <h3>Quem esteve com o Lula</h3>
+      <p class="dica">Essas pessoas encontraram o Presidente nos últimos dias. Um comentário no perfil delas também chega até ele. O botão copia um texto pronto e abre o perfil.</p>
+      <div id="juntoLista"></div>
+    </div>
     <div class="conclusao">
       <button class="feito-btn" data-feito>Já comentei</button>
       <button class="pular" data-pular>Pular este passo</button>
@@ -476,6 +488,22 @@ $("#outros").addEventListener("click", ev => {
     realcarFeito();
   } else if (ev.target.closest("a")) realcarFeito();
 });
+/* Quem esteve com o Lula: lista revisada à mão, em pessoas.json */
+const DIAS_VALIDADE = 4;
+function comentarioPara(p) {
+  return p.comentario || `${p.tratamento}, ${p.pronome} esteve com o Presidente. Leve a ele o nosso pedido: Marina Silva de volta ao Meio Ambiente! ${CONFIG.hashtag}`;
+}
+fetch("pessoas.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !Array.isArray(d.pessoas)) return;
+  const limite = Date.now() - DIAS_VALIDADE * 864e5;
+  const lista = d.pessoas.filter(p => p.instagram && new Date(p.data + "T23:59:59-03:00").getTime() >= limite).slice(0, 4);
+  if (!lista.length) return;
+  $("#juntoLista").innerHTML = lista.map((p, i) => `<div class="pessoa"><div><b>${p.nome}</b><small>${p.cargo} · esteve com o Lula em ${p.data.split("-").reverse().slice(0, 2).join("/")}</small></div><a href="${p.instagram}" target="_blank" rel="noopener" data-i="${i}">Comentar</a></div>`).join("");
+  $("#juntoLista").addEventListener("click", ev => {
+    const a = ev.target.closest("a[data-i]"); if (a) copiar(comentarioPara(lista[+a.dataset.i]), "Texto copiado. Cole nos comentários.");
+  });
+  $("#junto").hidden = false;
+}).catch(() => {});
 $("#abrirInsta").addEventListener("click", () => copiar($("#instaTexto").value, "Texto copiado. Cole nos comentários."));
 $("#fala").addEventListener("click", () => copiar(FALA, "Texto copiado. Cole no Fala.BR."));
 
