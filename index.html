@@ -184,8 +184,8 @@
     <textarea id="instaTexto"></textarea>
     <a class="principal" id="abrirInsta" target="_blank" rel="noopener">Copiar e abrir o Instagram</a>
     <div class="junto" id="junto" hidden>
-      <h3>Quem esteve com o Lula</h3>
-      <p class="dica">Essas pessoas encontraram o Presidente nos últimos dias. Um comentário no perfil delas também chega até ele. O botão copia um texto pronto e abre o perfil.</p>
+      <h3>Quem vai estar com o Lula</h3>
+      <p class="dica">Essas pessoas têm encontro com o Presidente ou acabaram de estar com ele. Peça para elas levarem o recado. O botão copia um texto pronto e abre o perfil.</p>
       <div id="juntoLista"></div>
     </div>
     <div class="conclusao">
@@ -488,17 +488,30 @@ $("#outros").addEventListener("click", ev => {
     realcarFeito();
   } else if (ev.target.closest("a")) realcarFeito();
 });
-/* Quem esteve com o Lula: lista revisada à mão, em pessoas.json */
+/* Quem vai estar (ou esteve) com o Lula: lista revisada à mão, em pessoas.json */
 const DIAS_VALIDADE = 4;
+const hojeISO = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10); // dia em Brasília
+const ddmm = d => d.split("-").reverse().slice(0, 2).join("/");
+const ehFuturo = p => p.data >= hojeISO;
+function quando(p) {
+  if (p.data === hojeISO) return "encontra o Lula hoje";
+  return ehFuturo(p) ? `vai estar com o Lula em ${ddmm(p.data)}` : `esteve com o Lula em ${ddmm(p.data)}`;
+}
 function comentarioPara(p) {
-  return p.comentario || `${p.tratamento}, ${p.pronome} esteve com o Presidente. Leve a ele o nosso pedido: Marina Silva de volta ao Meio Ambiente! ${CONFIG.hashtag}`;
+  if (p.comentario) return p.comentario;
+  const quandoTxt = p.data === hojeISO ? "hoje" : ehFuturo(p) ? `no dia ${ddmm(p.data)}` : "";
+  return ehFuturo(p)
+    ? `${p.tratamento}, ${p.pronome} vai estar com o Presidente ${quandoTxt}. Leve a ele o nosso pedido: Marina Silva de volta ao Meio Ambiente! ${CONFIG.hashtag}`
+    : `${p.tratamento}, ${p.pronome} esteve com o Presidente. Leve a ele o nosso pedido: Marina Silva de volta ao Meio Ambiente! ${CONFIG.hashtag}`;
 }
 fetch("pessoas.json?v=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
   if (!d || !Array.isArray(d.pessoas)) return;
-  const limite = Date.now() - DIAS_VALIDADE * 864e5;
-  const lista = d.pessoas.filter(p => p.instagram && new Date(p.data + "T23:59:59-03:00").getTime() >= limite).slice(0, 4);
+  const limite = new Date(Date.now() - 3 * 36e5 - DIAS_VALIDADE * 864e5).toISOString().slice(0, 10);
+  const lista = d.pessoas.filter(p => p.instagram && p.data >= limite)
+    .sort((x, y) => (ehFuturo(y) - ehFuturo(x)) || (ehFuturo(x) ? x.data.localeCompare(y.data) : y.data.localeCompare(x.data)))
+    .slice(0, 5);
   if (!lista.length) return;
-  $("#juntoLista").innerHTML = lista.map((p, i) => `<div class="pessoa"><div><b>${p.nome}</b><small>${p.cargo} · esteve com o Lula em ${p.data.split("-").reverse().slice(0, 2).join("/")}</small></div><a href="${p.instagram}" target="_blank" rel="noopener" data-i="${i}">Comentar</a></div>`).join("");
+  $("#juntoLista").innerHTML = lista.map((p, i) => `<div class="pessoa"><div><b>${p.nome}</b><small>${p.cargo} · ${quando(p)}</small></div><a href="${p.instagram}" target="_blank" rel="noopener" data-i="${i}">Comentar</a></div>`).join("");
   $("#juntoLista").addEventListener("click", ev => {
     const a = ev.target.closest("a[data-i]"); if (a) copiar(comentarioPara(lista[+a.dataset.i]), "Texto copiado. Cole nos comentários.");
   });
