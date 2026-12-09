@@ -336,18 +336,30 @@ function linkEmail(cliente) {
     gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${e(para)}&bcc=${e(cco)}&su=${e(su)}&body=${e(body)}`,
     outlook: `https://outlook.live.com/mail/0/deeplink/compose?to=${e(para)}&bcc=${e(cco)}&subject=${e(su)}&body=${e(body)}`,
     mailto: `mailto:${para}?bcc=${e(cco)}&subject=${e(su)}&body=${e(body)}`,
+    // Apps no iPhone: o site do Gmail no celular manda para o app e perde o rascunho,
+    // então abrimos os apps direto pelos links deles.
+    gmailApp: `googlegmail:///co?to=${e(para)}&bcc=${e(cco)}&subject=${e(su)}&body=${e(body)}`,
+    outlookApp: `ms-outlook://compose?to=${e(para)}&bcc=${e(cco)}&subject=${e(su)}&body=${e(body)}`,
   }[cliente];
 }
-const CLIENTE_PADRAO = ehCelular ? "mailto" : "gmail";
+const ehIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const ehAndroid = /Android/i.test(navigator.userAgent);
+// Computador: Gmail na web. iPhone: app do Gmail (o Mail da Apple costuma não estar configurado).
+// Android: app de e-mail padrão, que já vem com os campos preenchidos.
+const CLIENTE_PADRAO = ehIOS ? "gmailApp" : ehAndroid ? "mailto" : "gmail";
+const ROTULO_PADRAO = ehIOS ? "Abrir no app do Gmail" : "Abrir meu e-mail pronto";
 function atualizarEmail() {
   if (!estado.editado) $("#corpo").value = montarCorpo();
   const b = $("#enviar");
   b.href = linkEmail(CLIENTE_PADRAO);
-  b.target = CLIENTE_PADRAO === "mailto" ? "_self" : "_blank";
-  $("#outros").innerHTML = (ehCelular
-    ? `Não abriu? <a href="${linkEmail("gmail")}" target="_blank" rel="noopener">Usar Gmail</a>`
-    : `Usa outro e-mail? <a href="${linkEmail("outlook")}" target="_blank" rel="noopener">Outlook</a> · <a href="${linkEmail("mailto")}">App de e-mail</a>`)
-    + ` · <a href="#" id="copiarTudo">Copiar endereços e texto</a>`;
+  b.textContent = ROTULO_PADRAO;
+  b.target = CLIENTE_PADRAO === "gmail" ? "_blank" : "_self";
+  const copiar = `<a href="#" id="copiarTudo">Copiar endereços e texto</a>`;
+  $("#outros").innerHTML = ehIOS
+    ? `Usa outro app? <a href="${linkEmail("outlookApp")}">Outlook</a> · <a href="${linkEmail("mailto")}">Mail do iPhone</a> · ${copiar}`
+    : ehAndroid
+    ? `Não abriu? ${copiar} e cole no seu e-mail`
+    : `Usa outro e-mail? <a href="${linkEmail("outlook")}" target="_blank" rel="noopener">Outlook</a> · <a href="${linkEmail("mailto")}">App de e-mail</a> · ${copiar}`;
 }
 function desenharChips() {
   $("#chips").innerHTML = PRIORIDADES.map(p =>
